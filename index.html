@@ -1,18 +1,265 @@
-<!DOCTYPE
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>متجر إشتراكي بلس</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إشتراكي بلس | IshtrakiPlus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            line-height: 1.6;
+        }
+
+        /* الشريط العلوي */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #06B6D4, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(90deg, #7C3AED, #06B6D4);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: radial-gradient(circle at top, rgba(124, 58, 237, 0.22), transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .hero p {
+            color: #94A3B8;
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 14px 35px;
+            background: #7C3AED;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+            transition: 0.3s;
+        }
+
+        .btn-hero:hover {
+            background: #06B6D4;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
+        }
+
+        /* الأقسام والبطاقات */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-right: 15px;
+            border-right: 4px solid #06B6D4;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #06B6D4;
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #06B6D4;
+            background: rgba(6, 182, 212, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #7C3AED;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background: #7C3AED;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748B;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            header { padding: 15px 5%; }
+        }
+    </style>
 </head>
 <body>
-    <h1>مرحباً بكم في متجر إشتراكي بلس</h1>
-    <section>
-        <h2>اشتراكات الترفيه</h2>
-        <p>نتفليكس - شاهد - يوتيوب بريميوم</p>
+
+    <header>
+        <div class="logo">إشتراكي بلس</div>
+        <!-- ضع رقم واتسابك هنا بدلاً من XXXXXXXXX -->
+        <a href="https://wa.me/218XXXXXXXXX" class="btn-whatsapp">تواصل واتساب</a>
+    </header>
+
+    <section class="hero">
+        <h1>عالم من الترفيه والألعاب بانتظارك</h1>
+        <p>أفضل باقات الاشتراكات الرقمية وشحن الألعاب بأسرع تسليم وضمان كامل المدة.</p>
+        <a href="#packages" class="btn-hero">تصفح الباقات</a>
     </section>
-    <section>
-        <h2>اشتراكات الألعاب</h2>
-        <p>باقات بابجي (PUBG) والحسابات المميزة</p>
-    </section>
+
+    <div class="container" id="packages">
+
+        <!-- قسم الترفيه -->
+        <h2 class="section-title">اشتراكات الترفيه</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>نتفليكس (Netflix)</h3>
+                <p>جودة عالية 4K • ملف خاص أو حساب كامل</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20طلب%20اشتراك%20نتفليكس" class="btn-order">طلب سريع</a>
+            </div>
+            <div class="card">
+                <h3>شاهد VIP (Shahid)</h3>
+                <p>أفلام ومسلسلات عربية بدون إعلانات</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20طلب%20اشتراك%20شاهد" class="btn-order">طلب سريع</a>
+            </div>
+            <div class="card">
+                <h3>يوتيوب بريميوم</h3>
+                <p>بدون إعلانات • تشغيل في الخلفية</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20طلب%20اشتراك%20يوتيوب%20بريميوم" class="btn-order">طلب سريع</a>
+            </div>
+        </div>
+
+        <!-- قسم الألعاب -->
+        <h2 class="section-title">اشتراكات الألعاب</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>شدات بابجي (PUBG)</h3>
+                <p>شحن فوري وآمن عن طريق الـ ID</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20شحن%20شدات%20بابجي" class="btn-order">طلب سريع</a>
+            </div>
+            <div class="card">
+                <h3>بطاقات ألعاب أخرى</h3>
+                <p>بلايستيشن • إكس بوكس • فري فاير</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20طلب%20بطاقة%20ألعاب" class="btn-order">طلب سريع</a>
+            </div>
+        </div>
+
+        <!-- قسم الحسابات المميزة -->
+        <h2 class="section-title">الحسابات المميزة</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>حسابات بريميوم متنوعة</h3>
+                <p>سبوتيفاي • كانفا برو • شات جي بي تي</p>
+                <div class="price">السعر: [أدخل السعر]</div>
+                <a href="https://wa.me/218XXXXXXXXX?text=أريد%20طلب%20حساب%20مميز" class="btn-order">طلب سريع</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 متجر إشتراكي بلس (IshtrakiPlus) - جميع الحقوق محفوظة</p>
+    </footer>
+
 </body>
 </html>
